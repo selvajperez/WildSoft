@@ -9,8 +9,10 @@ export interface Props {
 
 const {
   title = 'WildSoft — Portfolio profesional de Selva J. Pérez',
-  description = 'Tecnología construida con años de experiencia y la curiosidad del primer día.',
+  description = 'WildSoft, portfolio profesional de Selva J. Pérez: datos, Business Intelligence, desarrollo web, e-commerce, sistemas y automatización.',
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', Astro.site ?? 'https://www.wildsoft.com.ar');
 ---
 <!doctype html>
 <html lang="es">
@@ -19,6 +21,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
     <title>{title}</title>
   </head>
   <body>
